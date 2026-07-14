@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walimatulurus Syazwan & Atiqah</title>
+    <!-- Google Fonts untuk Gaya Klasik & Elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --royal-blue: #06162c;
+            --royal-blue-light: #0d294a;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --white: #FFFFFF;
+            --text-dark: #2B2B2B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at center, var(--royal-blue-light) 0%, var(--royal-blue) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 50px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* -------------------------------------------
+           HIASAN KELOPAK BUNGA AKAD NIKAH GUGUR
+        ------------------------------------------- */
+        .particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(243, 229, 171, 0.5), rgba(212, 175, 55, 0.3));
+            border-radius: 50% 0 50% 50%;
+            animation: floatPetal linear infinite;
+        }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(105vh) translateX(80px) rotate(720deg); opacity: 0; }
+        }
+
+        /* -------------------------------------------
+           ANIMASI PINTU GERBANG (COVER SCREEN)
+        ------------------------------------------- */
+        .gate-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            display: flex;
+            transition: all 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+            perspective: 1200px;
+        }
+
+        .gate-door {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d294a 0%, #051427 100%);
+            border: 4px solid var(--gold-primary);
+            position: relative;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .left-door { border-right: 2px solid var(--gold-primary); transform-origin: left; }
+        .right-door { border-left: 2px solid var(--gold-primary); transform-origin: right; }
+
+        .gate-content {
+            position: absolute;
+            width: 320px;
+            text-align: center;
+            color: var(--white);
+            z-index: 1000;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.6s ease;
+        }
+
+        .gate-logo {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(6, 22, 44, 0.9);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            position: relative;
+        }
+
+        .gate-logo::after {
+            content: ''; position: absolute; top: -6px; left: -6px; right: -6px; bottom: -6px; border: 1px dashed var(--gold-light); border-radius: 50%;
+        }
+
+        .gate-logo span {
+            font-family: 'Cinzel', serif; font-size: 30px; color: var(--gold-primary); font-weight: 700;
+        }
+
+        .gate-title {
+            font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold-light); letter-spacing: 5px; margin-bottom: 5px; text-transform: uppercase; }
+
+        .gate-subtitle {
+            font-family: 'Alex Brush', cursive; font-size: 38px; color: var(--white); margin-bottom: 35px; text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, transparent 50%, var(--gold-primary) 50%);
+            background-size: 220%;
+            background-position: 0% 0%;
+            color: var(--gold-primary); 
+            border: 2px solid var(--gold-primary); 
+            padding: 14px 32px; 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 11px; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            cursor: pointer; 
+            border-radius: 50px; 
+            transition: all 0.6s ease; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .btn-open:hover {
+            background-position: 100% 100%;
+            color: var(--royal-blue); 
+            box-shadow: 0 0 25px var(--gold-primary);
+        }
+
+        .gate-cover.opened .left-door { transform: rotateY(-110deg); }
+        .gate-cover.opened .right-door { transform: rotateY(110deg); }
+        .gate-cover.opened .gate-content { opacity: 0; pointer-events: none; }
+        .gate-cover.opened {
+            opacity: 0; pointer-events: none; visibility: hidden; transition: all 1.5s ease, visibility 0s 1.5s;
+        }
+
+        /* -------------------------------------------
+           BUTANG KAWALAN MUZIK
+        ------------------------------------------- */
+        .music-wrapper {
+            position: fixed; bottom: 25px; right: 25px; z-index: 998;
+            display: none; align-items: center; gap: 8px;
+        }
+        .music-control {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light)); color: var(--royal-blue); width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.4); font-size: 20px; border: 2px solid var(--white); transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .music-tip {
+            background-color: rgba(6, 22, 44, 0.95); color: var(--gold-light); font-size: 10px; padding: 7px 14px; border-radius: 4px; border: 1px solid var(--gold-primary); font-weight: 500; pointer-events: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); transform: scale(1.08); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); transform: scale(1); }
+        }
+
+        /* -------------------------------------------
+           KAD JEMPUTAN UTAMA
+        ------------------------------------------- */
+        .invitation-card {
+            background-color: var(--white); 
+            max-width: 480px; 
+            width: 100%; 
+            border: 3px solid var(--gold-primary);
+            border-radius: 12px; 
+            padding: 55px 35px; 
+            text-align: center; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(212, 175, 55, 0.2); 
+            position: relative; 
+            background-image: radial-gradient(circle at 50% 50%, #ffffff 0%, #f4f7f9 100%);
+            z-index: 5;
+        }
+
+        .card-frame {
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(214, 175, 87, 0.5);
+            pointer-events: none;
+            border-radius: 8px;
+        }
+        .card-frame::before, .card-frame::after {
+            content: ''; position: absolute; width: 30px; height: 30px; border: 2px solid var(--gold-primary);
+        }
+        .card-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .card-frame::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        .main-headline { font-family: 'Cinzel', serif; font-size: 26px; color: var(--royal-blue); letter-spacing: 6px; font-weight: 700; margin-bottom: 5px; }
+        .sub-headline { font-family: 'Alex Brush', cursive; font-size: 28px; color: var(--gold-primary); margin-bottom: 25px; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 11px; color: var(--gold-dark); letter-spacing: 2px; margin-top: 20px; margin-bottom: 6px; text-transform: uppercase; font-weight: 600; }
+        .parents-name { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--royal-blue); font-weight: 600; margin-bottom: 4px; }
+        .invite-phrase { font-size: 12px; font-style: italic; color: #555; margin: 25px 0; letter-spacing: 0.5px; line-height: 1.8; padding: 0 5px; }
+        
+        .couple-names { margin: 35px 0; }
+        .groom, .bride { 
+            font-family: 'Cinzel', serif; font-size: 26px; color: var(--royal-blue); font-weight: 700; letter-spacing: 1.5px;
+            background: linear-gradient(to right, #06162c 0%, #AA7C11 30%, #D4AF37 50%, #AA7C11 70%, #06162c 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        .ampersand { font-family: 'Alex Brush', cursive; font-size: 52px; color: var(--gold-primary); margin: 2px 0; display: block; }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .details-section { border-top: 1px solid rgba(212, 175, 55, 0.4); border-bottom: 1px solid rgba(212, 175, 55, 0.4); padding: 25px 10px; margin: 35px 0; background-color: #f5f8fa; border-radius: 6px; box-shadow: inset 0 0 10px rgba(0,0,0,0.02); }
+        .date-time-title { font-family: 'Cinzel', serif; color: var(--gold-dark); font-size: 14px; font-weight: 600; letter-spacing: 2px; margin-bottom: 12px; text-transform: uppercase;}
+        .event-detail { font-size: 14px; margin-bottom: 6px; color: var(--text-dark); letter-spacing: 0.5px; }
+        .address { font-size: 13px; line-height: 1.8; color: #333; padding: 0 5px; font-weight: 500; }
+
+        .countdown-container { margin: 35px 0; padding: 20px 10px; background: linear-gradient(135deg, #06162c, #0d294a); color: var(--white); border-radius: 8px; border: 1px solid var(--gold-primary); box-shadow: 0 8px 20px rgba(6,22,44,0.3); }
+        .countdown-title { font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold-light); margin-bottom: 18px; font-weight: 600; }
+        .countdown-timer { display: flex; justify-content: space-around; }
+        .time-block { flex: 1; position: relative; }
+        .time-block:not(:last-child)::after { content: ':'; position: absolute; right: 0; top: -2px; font-size: 22px; color: rgba(243, 229, 171, 0.4); font-family: 'Cinzel', serif; }
+        .time-num { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 700; color: var(--gold-primary); text-shadow: 0 0 5px rgba(212,175,55,0.3); }
+        .time-label { font-size: 9px; text-transform: uppercase; color: #9bb1cc; letter-spacing: 1px; margin-top: 4px; font-weight: 500; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 15px; margin-bottom: 14px; border-radius: 8px; border: none; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; text-decoration: none; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: all 0.4s ease; }
+        
+        .btn-maps { background: linear-gradient(135deg, #2c5494, #3b71ca); color: white; box-shadow: 0 4px 15px rgba(59, 113, 202, 0.3); }
+        .btn-whatsapp { background: linear-gradient(135deg, #0f7c3a, #14a44d); color: white; box-shadow: 0 4px 15px rgba(20, 164, 77, 0.3); }
+        .btn-save-date { background: transparent; color: var(--royal-blue); border: 2px solid var(--royal-blue); font-weight: 700; }
+        .btn-save-date:hover { background: var(--royal-blue); color: white; }
+        
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.25); opacity: 0.95; }
+
+        /* Butang WhatsApp 3 Ruangan Harmoni */
+        .contact-container { margin-top: 15px; }
+        .contact-grid-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        
+        .section-divider { height: 1px; background: linear-gradient(to right, transparent, var(--gold-primary), transparent); margin: 35px auto; width: 85%; }
+    </style>
+</head>
+<body>
+
+    <!-- KELOPAK BUNGA AKAD NIKAH EMAS BERGUGURAN -->
+    <div class="particle-container" id="petalContainer"></div>
+
+    <!-- ELEMEN AUDIO -->
+    <audio id="bgMusic" loop prefetch="auto">
+        <source src="hari_ini" type="audio/mp4">
+        <source src="hari_ini.mp4" type="audio/mp4">
+        <source src="hari_ini.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- KUMPULAN KAWALAN MUZIK -->
+    <div class="music-wrapper" id="musicWrapper">
+        <span class="music-tip" id="musicTip">Klik jika tiada lagu</span>
+        <div class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</div>
+    </div>
+
+    <!-- PINTU GERBANG UTAMA (COVER SCREEN) -->
+    <div class="gate-cover" id="gateCover">
+        <div class="gate-door left-door"></div>
+        
+        <div class="gate-content">
+            <div class="gate-logo">
+                <span>S&amp;A</span>
+            </div>
+            <div class="gate-title">Walimatulurus</div>
+            <div class="gate-subtitle">Syazwan &amp; Atiqah</div>
+            <button class="btn-open" onclick="openGate()">Buka Undangan</button>
+        </div>
+        
+        <div class="gate-door right-door"></div>
+    </div>
+
+    <!-- KANDUNGAN UTAMA KAD KAHWIN -->
+    <div class="invitation-card">
+        <div class="card-frame"></div>
+        
+        <h1 class="main-headline">Walimatulurus</h1>
+        <p class="sub-headline">Meraikan cinta dua hati...</p>
+
+        <div class="section-title">Pihak Pengantin Perempuan</div>
+        <div class="parents-name">Hazmi bin Hamid</div>
+        <div class="parents-name">&amp;</div>
+        <div class="parents-name">Tuan Khatijah binti Tuan Abdullah</div>
+        
+        <div class="section-title" style="margin-top: 10px;">Bersama</div>
+        <div class="parents-name">Mohd Rizal bin Reboo</div>
+        <div class="parents-name">&amp;</div>
+        <div class="parents-name">Noormimi binti Ghazalli</div>
+        
+        <p class="invite-phrase">Dengan penuh kesyukuran mempersilakan Tuan / Puan / Encik / Cik ke majlis perkahwinan anakanda kami</p>
+
+        <!-- SUSUNAN NAMA PENGANTIN DIUBAH (PEREMPUAN ATAS, LELAKI BAWAH) -->
+        <div class="couple-names">
+            <div class="bride">Nur Atiqah</div>
+            <span class="ampersand">&amp;</span>
+            <div class="groom">Muhammad Nur Syazwan</div>
+        </div>
+
+        <div class="details-section">
+            <div class="date-time-title">Tarikh &amp; Masa</div>
+            <div class="event-detail"><strong>Khamis, 3 September 2026</strong></div>
+            <div class="event-detail">12:00 Tengah Hari - 6:00 Petang</div>
+            
+            <div class="date-time-title" style="margin-top: 18px;">Tempat</div>
+            <div class="address">
+                Lot 519, Jalan Sungai Parit,<br>
+                Kampung Bukit Bidang, Selising,<br>
+                16810, Pasir Puteh, Kelantan.
+            </div>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-title">Menghitung Hari</div>
+            <div class="countdown-timer">
+                <div class="time-block"><div class="time-num" id="days">00</div><div class="time-label">Hari</div></div>
+                <div class="time-block"><div class="time-num" id="hours">00</div><div class="time-label">Jam</div></div>
+                <div class="time-block"><div class="time-num" id="minutes">00</div><div class="time-label">Minit</div></div>
+                <div class="time-block"><div class="time-num" id="seconds">00</div><div class="time-label">Saat</div></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; position: relative; z-index: 10;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Lot+519+Jalan+Sungai+Parit+Kampung+Bukit+Bidang+Selising+16810+Pasir+Puteh+Kelantan" target="_blank" class="btn btn-maps">
+                🚗 Pandu Arah Ke Alamat Rumah
+            </a>
+
+            <button onclick="downloadCalendar()" class="btn btn-save-date">
+                📅 Simpan Tarikh (Save The Date)
+            </button>
+            
+            <div class="section-divider"></div>
+            
+            <div style="font-size: 13px; font-weight: 600; color: var(--royal-blue); margin-bottom: 12px;">Hubungi Melalui WhatsApp:</div>
+            
+            <!-- BAHAGIAN STRUKTUR TIGA BUTANG WHATSAPP -->
+            <div class="contact-container">
+                <div class="contact-grid-top">
+                    <a href="https://wa.me/60189130749?text=Assalamualaikum%20Hazmi,%20saya%20ingin%20bertanya%20mengenai%20majlis%20perkahwinan%20Atiqah%20%26%20Syazwan." target="_blank" class="btn btn-whatsapp" style="font-size: 11px; padding: 12px 5px; margin-bottom: 0;">
+                        Hubungi Hazmi
+                    </a>
+                    <a href="https://wa.me/60172485704?text=Assalamualaikum%20Amira,%20saya%20ingin%20bertanya%20mengenai%20majlis%20perkahwinan%20Atiqah%20%26%20Syazwan." target="_blank" class="btn btn-whatsapp" style="font-size: 11px; padding: 12px 5px; margin-bottom: 0;">
+                        Hubungi Amira
+                    </a>
+                </div>
+                <a href="https://wa.me/601169565409?text=Assalamualaikum%20Atiqah,%20saya%20ingin%20bertanya%20mengenai%20majlis%20perkahwinan%20anda." target="_blank" class="btn btn-whatsapp" style="font-size: 11px; padding: 12px 5px;">
+                    Hubungi Atiqah (Pengantin)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skrip Dinamik JavaScript -->
+    <script>
+        const myAudio = document.getElementById("bgMusic");
+        const musicWrapper = document.getElementById("musicWrapper");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicTip = document.getElementById("musicTip");
+
+        const container = document.getElementById('petalContainer');
+        const petalCount = 20;
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            
+            const size = Math.random() * 12 + 8;
+            petal.style.width = size + 'px';
+            petal.style.height = (size * 1.4) + 'px';
+            
+            petal.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(petal);
+        }
+
+        function openGate() {
+            document.getElementById("gateCover").classList.add("opened");
+            myAudio.currentTime = 0; 
+            
+            myAudio.play().then(function() {
+                musicTip.style.display = "none";
+            }).catch(function(error) {
+                console.log("Autoplay disekat. Menunggu interaksi manual.");
+            });
+            
+            musicWrapper.style.display = "flex";
+        }
+
+        function toggleMusic() {
+            musicTip.style.display = "none";
+            if (myAudio.paused) {
+                myAudio.play();
+                musicBtn.innerHTML = "🎵";
+            } else {
+                myAudio.pause();
+                musicBtn.innerHTML = "🔇";
+            }
+        }
+
+        const targetDate = new Date("Sep 3, 2026 12:00:00").getTime();
+        const runCountdown = setInterval(function() {
+            const currentTime = new Date().getTime();
+            const timeDifference = targetDate - currentTime;
+
+            const d = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerHTML = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerHTML = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerHTML = s < 10 ? "0" + s : s;
+
+            if (timeDifference < 0) {
+                clearInterval(runCountdown);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+            }
+        }, 1000);
+
+        function downloadCalendar() {
+            const icsTemplate = 
+                "BEGIN:VCALENDAR\n" +
+                "VERSION:2.0\n" +
+                "BEGIN:VEVENT\n" +
+                "SUMMARY:Majlis Perkahwinan Atiqah & Syazwan\n" +
+                "DTSTART:20260903T040000Z\n" + 
+                "DTEND:20260903T100000Z\n" +   
+                "LOCATION:Lot 519\\, Jalan Sungai Parit\\, Kampung Bukit Bidang\\, Selising\\, 16810 Pasir Puteh\\, Kelantan\n" +
+                "DESCRIPTION:Majlis perkahwinan anakanda Hazmi & Tuan Khatijah serta Mohd Rizal & Noormimi\n" +
+                "END:VEVENT\n" +
+                "END:VCALENDAR";
+
+            const fileBlob = new Blob([icsTemplate], { type: 'text/calendar;charset=utf-8;' });
+            const customLink = document.createElement('a');
+            customLink.href = window.URL.createObjectURL(fileBlob);
+            customLink.setAttribute('download', 'Save_The_Date_Atiqah_Syazwan.ics');
+            document.body.appendChild(customLink);
+            customLink.click();
+            document.body.removeChild(customLink);
+        }
+    </script>
+</body>
+</html>
